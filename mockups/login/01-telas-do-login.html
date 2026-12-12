@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telas do Login</title>
+<link rel="icon" href="../marca/gestaocred-icone.png">
+<style>
+  :root {
+    --principal:#6003D4; --principal-escuro:#2D046E; --principal-claro:#EFE7FC;
+    --fundo:#F7F7FA; --cartao:#FFFFFF; --texto:#1F1B2D; --texto-suave:#6B6680; --borda:#E6E4EE;
+    --ok:#15803D; --erro:#B91C1C; --faixa:#FDE047;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#ECEBF2; color:var(--texto); font:15px/1.5 system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  main { max-width:1240px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:24px; color:var(--principal-escuro); margin:0 0 4px; }
+  .sub { color:var(--texto-suave); margin:0 0 24px; }
+  h2 { font-size:20px; color:var(--principal-escuro); margin:36px 0 12px; }
+  .grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
+  figure { margin:0; } figcaption { font-weight:700; margin-bottom:8px; } figcaption small { display:block; font-weight:400; color:var(--texto-suave); }
+  /* moldura de celular, 360 de largura */
+  .cel { width:100%; max-width:360px; height:640px; background:var(--fundo); border:1px solid var(--borda); border-radius:28px; overflow:hidden; display:flex; flex-direction:column; }
+  .faixa { background:var(--faixa); text-align:center; font-weight:600; font-size:12px; padding:4px 12px; }
+  .entrada { flex:1; display:flex; flex-direction:column; justify-content:center; padding:24px 20px; gap:14px; }
+  .icone { width:72px; height:72px; border-radius:18px; display:block; margin:0 auto; }
+  .marca { text-align:center; font-size:24px; font-weight:800; color:var(--principal-escuro); letter-spacing:-.01em; margin:0; }
+  .marca span { color:var(--principal); }
+  .frase { text-align:center; color:var(--texto-suave); margin:-8px 0 6px; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .campo { width:100%; min-height:48px; border:1px solid var(--borda); border-radius:12px; padding:0 14px; font:inherit; background:var(--cartao); color:var(--texto); display:flex; align-items:center; }
+  .campo.vazio { color:#A9A5B8; }
+  .campo.foco { border:2px solid var(--principal); }
+  .bt { width:100%; min-height:48px; border:0; border-radius:999px; font:600 16px/1 system-ui,"Segoe UI",Roboto,Arial,sans-serif; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .bt.p { background:var(--principal); color:#fff; } .bt.off { opacity:.6; }
+  .bt.s { background:#fff; color:var(--principal); border:2px solid var(--principal); }
+  .link { text-align:center; color:var(--principal); font-weight:600; }
+  .caixa { border-radius:12px; padding:10px 14px; font-size:14px; }
+  .caixa.err { background:#FEF2F2; border:1px solid var(--erro); color:var(--erro); }
+  .caixa.info { background:var(--principal-claro); border:1px solid #D6C4F7; color:var(--principal-escuro); }
+  .caixa.ok { background:#ECFDF3; border:1px solid var(--ok); color:var(--ok); }
+  .msg-err { color:var(--erro); font-size:13px; margin-top:6px; }
+  .roda { width:16px; height:16px; border:2px solid rgba(255,255,255,.5); border-top-color:#fff; border-radius:50%; }
+  .voltar { color:var(--principal); font-weight:600; }
+  .titulo { font-size:20px; font-weight:700; color:var(--principal-escuro); margin:0; }
+  /* pagina logada */
+  .barra { background:var(--principal); color:#fff; display:flex; justify-content:space-between; align-items:center; padding:12px 16px; }
+  .barra .nome { font-weight:800; display:flex; align-items:center; gap:8px; }
+  .barra img { width:28px; height:28px; border-radius:8px; }
+  .sair { background:rgba(255,255,255,.16); color:#fff; border-radius:999px; padding:8px 14px; font-weight:600; font-size:14px; min-height:36px; }
+  .logado { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; gap:8px; }
+  .logado .grande { font-size:22px; font-weight:700; color:var(--principal-escuro); }
+  .nota { background:var(--cartao); border:1px solid var(--borda); border-radius:16px; padding:14px 16px; margin-top:32px; }
+  .nota ul { margin:6px 0 0; padding-left:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Telas do login — rascunho 01</h1>
+  <p class="sub">Spec 001 · padrão do sistema de design · tamanho de celular (360 de largura) · 12/12/2026. Nada aqui é a tela real ainda.</p>
+
+  <h2>Tela de entrada, em cada momento</h2>
+  <div class="grade">
+    <figure><figcaption>1 · Vazia<small>O que você vê ao abrir o site.</small></figcaption>
+      <div class="cel"><div class="faixa">AMBIENTE DE TESTES — dados inventados</div>
+        <div class="entrada">
+          <img class="icone" src="../marca/gestaocred-icone.png" alt="">
+          <p class="marca">Gestão<span>Cred</span></p>
+          <p class="frase">Entre para ver seus empréstimos.</p>
+          <div><label>E-mail</label><div class="campo vazio">voce@exemplo.com</div></div>
+          <div><label>Senha</label><div class="campo vazio">••••••••</div></div>
+          <div class="bt p">Entrar</div>
+          <div class="link">Esqueci minha senha</div>
+        </div></div></figure>
+
+    <figure><figcaption>2 · Entrando…<small>O botão avisa e não aceita segundo toque.</small></figcaption>
+      <div class="cel"><div class="faixa">AMBIENTE DE TESTES — dados inventados</div>
+        <div class="entrada">
+          <img class="icone" src="../marca/gestaocred-icone.png" alt="">
+          <p class="marca">Gestão<span>Cred</span></p>
+          <p class="frase">Entre para ver seus empréstimos.</p>
+          <div><label>E-mail</label><div class="campo">fulano@exemplo.com</div></div>
+          <div><label>Senha</label><div class="campo">••••••••••</div></div>
+          <div class="bt p off"><span class="roda"></span>Entrando…</div>
+          <div class="link" style="opacity:.5">Esqueci minha senha</div>
+        </div></div></figure>
+
+    <figure><figcaption>3 · Erro<small>Nunca diz se errou o e-mail ou a senha. O e-mail continua preenchido.</small></figcaption>
+      <div class="cel"><div class="faixa">AMBIENTE DE TESTES — dados inventados</div>
+        <div class="entrada">
+          <img class="icone" src="../marca/gestaocred-icone.png" alt="">
+          <p class="marca">Gestão<span>Cred</span></p>
+          <div class="caixa err">E-mail ou senha incorretos.</div>
+          <div><label>E-mail</label><div class="campo">fulano@exemplo.com</div></div>
+          <div><label>Senha</label><div class="campo foco"></div></div>
+          <div class="bt p">Entrar</div>
+          <div class="link">Esqueci minha senha</div>
+        </div></div></figure>
+
+    <figure><figcaption>4 · Sessão expirada<small>Depois de 1 dia sem uso ou 7 dias.</small></figcaption>
+      <div class="cel"><div class="faixa">AMBIENTE DE TESTES — dados inventados</div>
+        <div class="entrada">
+          <img class="icone" src="../marca/gestaocred-icone.png" alt="">
+          <p class="marca">Gestão<span>Cred</span></p>
+          <div class="caixa info">Sua sessão expirou. Entre de novo.</div>
+          <div><label>E-mail</label><div class="campo vazio">voce@exemplo.com</div></div>
+          <div><label>Senha</label><div class="campo vazio">••••••••</div></div>
+          <div class="bt p">Entrar</div>
+          <div class="link">Esqueci minha senha</div>
+        </div></div></figure>
+  </div>
+
+  <h2>Esqueci minha senha</h2>
+  <div class="grade">
+    <figure><figcaption>5 · Pedir o link<small></small></figcaption>
+      <div class="cel"><div class="faixa">AMBIENTE DE TESTES — dados inventados</div>
+        <div class="entrada">
+          <div class="voltar">← Voltar</div>
+          <p class="titulo">Esqueci minha senha</p>
+          <p style="margin:0;color:var(--texto-suave)">Digite seu e-mail. Vamos mandar um link para você criar uma senha nova.</p>
+          <div><label>E-mail</label><div class="campo foco">fulano@exemplo.com</div></div>
+          <div class="bt p">Enviar link</div>
+        </div></div></figure>
+
+    <figure><figcaption>6 · Link enviado<small>A mesma resposta para qualquer e-mail.</small></figcaption>
+      <div class="cel"><div class="faixa">AMBIENTE DE TESTES — dados inventados</div>
+        <div class="entrada">
+          <div class="voltar">← Voltar</div>
+          <p class="titulo">Confira seu e-mail</p>
+          <div class="caixa info">Se este e-mail tiver conta, você vai receber um link em alguns minutos. Olhe também a caixa de spam.</div>
+          <div class="bt s">Voltar para a entrada</div>
+        </div></div></figure>
+
+    <figure><figcaption>7 · Criar senha nova<small>Aberta pelo link do e-mail.</small></figcaption>
+      <div class="cel"><div class="faixa">AMBIENTE DE TESTES — dados inventados</div>
+        <div class="entrada">
+          <p class="titulo">Criar senha nova</p>
+          <div><label>Senha nova</label><div class="campo">•••••</div><div class="msg-err">Use pelo menos 8 caracteres.</div></div>
+          <div><label>Repita a senha nova</label><div class="campo vazio">••••••••</div></div>
+          <div class="bt p">Salvar senha</div>
+        </div></div></figure>
+
+    <figure><figcaption>8 · Link que não vale mais<small>Vencido ou já usado.</small></figcaption>
+      <div class="cel"><div class="faixa">AMBIENTE DE TESTES — dados inventados</div>
+        <div class="entrada">
+          <p class="titulo">Link expirado</p>
+          <div class="caixa err">Este link não vale mais. Peça um novo.</div>
+          <div class="bt p">Pedir outro link</div>
+          <div class="link">Voltar para a entrada</div>
+        </div></div></figure>
+  </div>
+
+  <h2>Depois de entrar</h2>
+  <div class="grade">
+    <figure><figcaption>9 · Página provisória<small>Até o painel geral (item 6) existir. "Sair" fica sempre no topo.</small></figcaption>
+      <div class="cel"><div class="faixa">AMBIENTE DE TESTES — dados inventados</div>
+        <div class="barra"><span class="nome"><img src="../marca/gestaocred-icone.png" alt="">GestãoCred</span><span class="sair">Sair</span></div>
+        <div class="logado">
+          <div class="caixa ok" style="width:100%">Senha alterada.</div>
+          <div class="grande">Você entrou.</div>
+          <div style="color:var(--texto-suave)">As telas de clientes e empréstimos chegam nas próximas etapas.</div>
+        </div></div></figure>
+
+    <figure><figcaption>10 · Depois de sair<small></small></figcaption>
+      <div class="cel"><div class="faixa">AMBIENTE DE TESTES — dados inventados</div>
+        <div class="entrada">
+          <img class="icone" src="../marca/gestaocred-icone.png" alt="">
+          <p class="marca">Gestão<span>Cred</span></p>
+          <div class="caixa ok">Você saiu.</div>
+          <div><label>E-mail</label><div class="campo vazio">voce@exemplo.com</div></div>
+          <div><label>Senha</label><div class="campo vazio">••••••••</div></div>
+          <div class="bt p">Entrar</div>
+          <div class="link">Esqueci minha senha</div>
+        </div></div></figure>
+  </div>
+
+  <div class="nota"><b>Repare:</b><ul>
+    <li>A faixa amarela aparece só no ambiente de testes; no site real ela some.</li>
+    <li>O aviso "Senha alterada." na tela 9 só aparece logo depois de criar senha nova.</li>
+    <li>Não existe botão "Criar conta" em lugar nenhum — de propósito.</li>
+  </ul></div>
+</main>
+</body>
+</html>

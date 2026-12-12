@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 001 · Login</title>
+<style>
+  :root { --fundo:#f6f7f9; --cartao:#fff; --texto:#1d2330; --suave:#5b6475; --borda:#dde1e8;
+          --ok:#1f7a4d; --ok-f:#e7f5ee; --torto:#b3541e; --torto-f:#fdeee4; --fora:#6b4fa0; --fora-f:#f1ecfa; --esc:#2747c9; --esc-f:#e9eefd; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fundo:#14171d; --cartao:#1d212a; --texto:#e8ebf1; --suave:#a3abba; --borda:#313745;
+            --ok:#6fd3a0; --ok-f:#173327; --torto:#f4a46f; --torto-f:#3a2617; --fora:#c3a8f5; --fora-f:#2b2240; --esc:#8ea6ff; --esc-f:#1e2645; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:1040px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; } h2 { font-size:1.2rem; margin:32px 0 10px; } h3 { font-size:1rem; margin:0 0 8px; }
+  .sub { color:var(--suave); margin:0 0 12px; }
+  .obj { background:var(--cartao); border:1px solid var(--borda); border-radius:10px; padding:12px 14px; }
+  .fluxo { background:var(--cartao); border:1px solid var(--borda); border-radius:12px; padding:14px; margin-bottom:14px; }
+  .lado { display:grid; grid-template-columns:1.4fr 1fr; gap:12px; }
+  @media (max-width:760px) { .lado { grid-template-columns:1fr; } }
+  .passos { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .p { border-radius:8px; padding:6px 10px; font-size:.92rem; }
+  .ok .p { background:var(--ok-f); border:1px solid var(--ok); }
+  .seta { color:var(--suave); }
+  .tortos { display:flex; flex-direction:column; gap:6px; }
+  .t { background:var(--torto-f); border:1px solid var(--torto); border-radius:8px; padding:6px 10px; font-size:.92rem; }
+  .rot { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+  .ok .rot { color:var(--ok); } .tortos .rot { color:var(--torto); }
+  .estados { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; }
+  .q { background:var(--cartao); border:1px dashed var(--borda); border-radius:10px; padding:10px 12px; min-height:90px; }
+  .q b { display:block; }
+  .duas { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:760px) { .duas { grid-template-columns:1fr; } }
+  .bloco { border-radius:12px; padding:14px; }
+  .bloco ul { margin:0; padding-left:20px; }
+  .escopo { background:var(--esc-f); border:2px solid var(--esc); } .escopo h3 { color:var(--esc); }
+  .fora { background:var(--fora-f); border:2px solid var(--fora); } .fora h3 { color:var(--fora); }
+  .relogio { display:flex; flex-wrap:wrap; gap:10px; }
+  .relogio div { flex:1 1 220px; background:var(--cartao); border:1px solid var(--borda); border-radius:10px; padding:10px 12px; }
+  .relogio b { font-size:1.4rem; display:block; }
+  footer { margin-top:32px; color:var(--suave); font-size:.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Spec 001 — Entrada com login</h1>
+  <p class="sub">Item 1 do backlog · rascunho de 12/12/2026 · esta página desenha <b>o combinado</b>, não a tela (a tela tem rascunho próprio)</p>
+  <p class="obj"><b>Para quê:</b> só você consegue ver e mexer nos dados dos clientes, mesmo com o site tendo link público.</p>
+
+  <h2>Quanto tempo o site fica aberto</h2>
+  <div class="relogio">
+    <div><b>7 dias</b>no máximo desde que você entrou, no mesmo aparelho</div>
+    <div><b>1 dia sem uso</b>e o site pede a senha de novo, mesmo antes dos 7</div>
+    <div><b>"Sair"</b>encerra na hora, naquele aparelho</div>
+  </div>
+
+  <h2>Os caminhos — o normal à esquerda, o que dá errado à direita</h2>
+
+  <div class="fluxo"><h3>1 · Entrar</h3><div class="lado">
+    <div class="ok"><div class="rot">Caminho normal</div><div class="passos">
+      <span class="p">Abre o site</span><span class="seta">→</span><span class="p">Tela de entrada</span><span class="seta">→</span>
+      <span class="p">E-mail + senha</span><span class="seta">→</span><span class="p">Entrou</span></div></div>
+    <div class="tortos"><div class="rot">Quando dá errado</div>
+      <div class="t">Senha ou e-mail errado → "E-mail ou senha incorretos." (nunca diz qual)</div>
+      <div class="t">Muitas tentativas → "Espere alguns minutos."</div>
+      <div class="t">Sem internet → "Não foi possível conectar."</div></div>
+  </div></div>
+
+  <div class="fluxo"><h3>2 · Voltar ao site depois</h3><div class="lado">
+    <div class="ok"><div class="rot">Caminho normal</div><div class="passos">
+      <span class="p">Abre o site</span><span class="seta">→</span><span class="p">Ainda dentro do prazo</span><span class="seta">→</span><span class="p">Entra direto</span></div></div>
+    <div class="tortos"><div class="rot">Quando dá errado</div>
+      <div class="t">1 dia sem uso ou 7 dias → "Sua sessão expirou. Entre de novo."</div></div>
+  </div></div>
+
+  <div class="fluxo"><h3>3 · Esqueci minha senha</h3><div class="lado">
+    <div class="ok"><div class="rot">Caminho normal</div><div class="passos">
+      <span class="p">"Esqueci minha senha"</span><span class="seta">→</span><span class="p">Digita o e-mail</span><span class="seta">→</span>
+      <span class="p">Chega e-mail em português</span><span class="seta">→</span><span class="p">Cria senha nova</span><span class="seta">→</span><span class="p">Entrou</span></div></div>
+    <div class="tortos"><div class="rot">Quando dá errado</div>
+      <div class="t">E-mail que não é o seu → mesma resposta, mas nenhum e-mail sai</div>
+      <div class="t">Link vencido ou já usado → "Este link não vale mais. Peça um novo."</div>
+      <div class="t">Senhas diferentes ou menos de 8 letras → aviso, nada é salvo</div></div>
+  </div></div>
+
+  <div class="fluxo"><h3>4 · Sair</h3><div class="lado">
+    <div class="ok"><div class="rot">Caminho normal</div><div class="passos">
+      <span class="p">Toca "Sair"</span><span class="seta">→</span><span class="p">Tela de entrada: "Você saiu."</span></div></div>
+    <div class="tortos"><div class="rot">Quando dá errado</div>
+      <div class="t">Botão "voltar" do navegador → não mostra nada do que estava aberto</div></div>
+  </div></div>
+
+  <h2>O que aparece na tela de entrada em cada momento</h2>
+  <div class="estados">
+    <div class="q"><b>Vazia</b>Campos em branco e o botão "Entrar". É o que você vê primeiro.</div>
+    <div class="q"><b>Entrando…</b>O botão avisa que está conferindo e não aceita um segundo toque.</div>
+    <div class="q"><b>Erro</b>A mensagem aparece acima do botão; o e-mail continua preenchido.</div>
+    <div class="q"><b>Deu certo</b>Vai para a página que você tinha pedido.</div>
+  </div>
+
+  <h2>O que entra e o que NÃO entra</h2>
+  <div class="duas">
+    <div class="bloco escopo"><h3>Entra neste item</h3><ul>
+      <li>Tela de entrada em português</li>
+      <li>Todas as páginas trancadas sem login</li>
+      <li>Prazo de 7 dias / 1 dia sem uso</li>
+      <li>"Esqueci minha senha" por e-mail</li>
+      <li>Botão "Sair" sempre visível</li>
+      <li>Cadastro de contas desligado no Supabase de testes</li>
+    </ul></div>
+    <div class="bloco fora"><h3>NÃO entra</h3><ul>
+      <li>Criar conta pelo site — nunca</li>
+      <li>Código no celular (duas etapas) — pode vir depois</li>
+      <li>Entrar com Google</li>
+      <li>Trocar e-mail/senha estando logado</li>
+      <li>Colocar o site no ar (Vercel) e o banco real</li>
+      <li>Qualquer dado de cliente</li>
+    </ul></div>
+  </div>
+
+  <footer>Contrato completo: <code>especificacoes/specs/001-entrada-com-login.md</code>. Gerada pela skill-07-designer-de-telas a pedido da skill-05-redator-de-funcionalidade.</footer>
+</main>
+</body>
+</html>

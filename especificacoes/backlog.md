@@ -9,7 +9,7 @@ depois que o dono viu funcionando na tela.
 
 | # | Funcionalidade | O que ela entrega para quem usa | Situação |
 | --- | --- | --- | --- |
-| 1 | Entrada com login | Só o dono entra, com e-mail e senha; ninguém consegue criar conta pelo site | prevista |
+| 1 | Entrada com login | Só o dono entra, com e-mail e senha; ninguém consegue criar conta pelo site | em spec — `specs/001-entrada-com-login.md` |
 | 2 | Clientes | Cadastrar, editar e procurar clientes (nome, telefone, observação) | prevista |
 | 3 | Empréstimos | Registrar empréstimo de pagamento único (juros mensais, renovável) ou parcelado (total fechado, dividido em parcelas), com a taxa escolhida naquele empréstimo | prevista |
 | 4 | Pagamentos | Registrar o que entrou: quitação, só os juros (renova o mês) ou parcial, escolhendo na hora entre recalcular ou manter os juros | prevista |

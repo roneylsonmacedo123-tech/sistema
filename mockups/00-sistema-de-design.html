@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de Design</title>
+<link rel="icon" href="marca/gestaocred-icone.png">
+<style>
+  :root {
+    --principal:#6003D4; --principal-escuro:#2D046E; --principal-claro:#EFE7FC;
+    --fundo:#F7F7FA; --cartao:#FFFFFF; --texto:#1F1B2D; --texto-suave:#6B6680; --borda:#E6E4EE;
+    --ok:#15803D; --alerta:#B45309; --erro:#B91C1C; --faixa:#FDE047;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto);
+         font:15px/1.5 system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:24px 16px 48px; }
+  .logo { max-width:360px; width:100%; height:auto; display:block; }
+  h1 { font-size:24px; color:var(--principal-escuro); margin:16px 0 4px; }
+  h2 { font-size:20px; color:var(--principal-escuro); margin:36px 0 12px; }
+  .sub { color:var(--texto-suave); margin:0; }
+  .cores { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+  .cor { background:var(--cartao); border:1px solid var(--borda); border-radius:16px; overflow:hidden; }
+  .cor i { display:block; height:64px; }
+  .cor div { padding:8px 10px; font-size:13px; } .cor b { display:block; font-size:14px; }
+  .cor code { color:var(--texto-suave); }
+  .escala p { margin:4px 0; } .num { font-variant-numeric:tabular-nums; }
+  .linha { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .bt { border:0; border-radius:999px; min-height:44px; padding:0 22px; font:600 15px/1 inherit; font-family:inherit; cursor:pointer; }
+  .bt.p { background:var(--principal); color:#fff; } .bt.p:active, .bt.p.press { background:var(--principal-escuro); }
+  .bt.s { background:#fff; color:var(--principal); border:2px solid var(--principal); }
+  .bt.off { opacity:.5; cursor:default; }
+  .chip { border-radius:999px; padding:3px 10px; color:#fff; font-weight:700; font-size:12px; }
+  .campos { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .campo { width:100%; min-height:44px; border:1px solid var(--borda); border-radius:12px; padding:0 14px; font:inherit; background:var(--cartao); color:var(--texto); }
+  .campo.foco { border:2px solid var(--principal); }
+  .campo.err { border:2px solid var(--erro); }
+  .msg-err { color:var(--erro); font-size:13px; margin-top:6px; }
+  .caixa-err { background:#FEF2F2; border:1px solid var(--erro); color:var(--erro); border-radius:12px; padding:10px 14px; }
+  .faixa { background:var(--faixa); color:var(--texto); text-align:center; font-weight:600; font-size:13px; padding:4px 16px; border-radius:8px; }
+  .celular { max-width:380px; background:var(--fundo); border:1px solid var(--borda); border-radius:28px; overflow:hidden; box-shadow:0 1px 2px rgba(31,27,45,.06); }
+  .topo { background:var(--principal); color:#fff; padding:18px 16px 24px; }
+  .topo small { opacity:.85; } .topo .v { font-size:32px; font-weight:700; }
+  .lista { padding:16px; display:flex; flex-direction:column; gap:12px; }
+  .card { background:var(--cartao); border:1px solid var(--borda); border-radius:16px; padding:12px 14px; box-shadow:0 1px 2px rgba(31,27,45,.06); }
+  .card .l { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .card .n { font-weight:600; font-size:17px; } .card .d { color:var(--texto-suave); font-size:13px; }
+  .card .vl { font-weight:700; font-size:17px; color:var(--principal-escuro); }
+  .card .bts { display:flex; gap:8px; margin-top:10px; } .card .bts .bt { flex:1; min-height:40px; padding:0 10px; font-size:14px; }
+  .nota { color:var(--texto-suave); font-size:13px; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="marca/gestaocred-logo.png" alt="GestãoCred">
+  <h1>Sistema de design</h1>
+  <p class="sub">Como o GestãoCred se parece · tema claro · 12/12/2026 · fonte: <code>mockups/sistema-de-design.md</code></p>
+
+  <h2>Cores</h2>
+  <div class="cores">
+    <div class="cor"><i style="background:#6003D4"></i><div><b>Principal</b><code>#6003D4</code><br>botões, topo, links</div></div>
+    <div class="cor"><i style="background:#2D046E"></i><div><b>Principal escuro</b><code>#2D046E</code><br>títulos, valores</div></div>
+    <div class="cor"><i style="background:#EFE7FC"></i><div><b>Principal claro</b><code>#EFE7FC</code><br>realce suave</div></div>
+    <div class="cor"><i style="background:#F7F7FA;border-bottom:1px solid #E6E4EE"></i><div><b>Fundo</b><code>#F7F7FA</code></div></div>
+    <div class="cor"><i style="background:#1F1B2D"></i><div><b>Texto</b><code>#1F1B2D</code></div></div>
+    <div class="cor"><i style="background:#6B6680"></i><div><b>Texto suave</b><code>#6B6680</code><br>datas, legendas</div></div>
+    <div class="cor"><i style="background:#15803D"></i><div><b>Em dia / pago</b><code>#15803D</code></div></div>
+    <div class="cor"><i style="background:#B45309"></i><div><b>Vence hoje</b><code>#B45309</code></div></div>
+    <div class="cor"><i style="background:#B91C1C"></i><div><b>Atrasado / erro</b><code>#B91C1C</code></div></div>
+  </div>
+
+  <h2>Letras</h2>
+  <div class="escala">
+    <p style="font-size:32px;font-weight:700;color:var(--principal-escuro)" class="num">R$ 18.450,00 <small style="font-size:13px;font-weight:400;color:var(--texto-suave)">32 · valor do topo</small></p>
+    <p style="font-size:24px;font-weight:700;color:var(--principal-escuro)">Título de página <small style="font-size:13px;font-weight:400;color:var(--texto-suave)">24</small></p>
+    <p style="font-size:20px;font-weight:600;color:var(--principal-escuro)">Título de seção <small style="font-size:13px;font-weight:400;color:var(--texto-suave)">20</small></p>
+    <p style="font-size:17px;font-weight:600">Nome do cliente no cartão <small style="font-size:13px;font-weight:400;color:var(--texto-suave)">17</small></p>
+    <p>Texto comum, para frases e explicações curtas. <small style="font-size:13px;color:var(--texto-suave)">15</small></p>
+    <p style="font-size:13px;color:var(--texto-suave)">Legenda, data, informação de apoio · 13</p>
+    <p class="num" style="margin-top:12px">Números alinhados:<br>R$ &nbsp;&nbsp;1.111,11<br>R$ 10.000,00</p>
+  </div>
+
+  <h2>Botões e etiquetas</h2>
+  <div class="linha">
+    <button class="bt p">Entrar</button>
+    <button class="bt p press">Pressionado</button>
+    <button class="bt s">Cobrar</button>
+    <button class="bt p off">Desligado</button>
+    <span class="chip" style="background:var(--ok)">em dia</span>
+    <span class="chip" style="background:var(--alerta)">vence hoje</span>
+    <span class="chip" style="background:var(--erro)">12 dias</span>
+  </div>
+
+  <h2>Campos</h2>
+  <div class="campos">
+    <div><label>E-mail</label><input class="campo" placeholder="voce@exemplo.com"></div>
+    <div><label>Em foco</label><input class="campo foco" value="fulano@exemplo.com"></div>
+    <div><label>Com erro</label><input class="campo err" value="123"><div class="msg-err">A senha precisa ter pelo menos 8 caracteres.</div></div>
+  </div>
+  <p class="caixa-err" style="margin-top:16px">E-mail ou senha incorretos.</p>
+  <p class="faixa" style="margin-top:16px">AMBIENTE DE TESTES — dados inventados, nada aqui é real</p>
+
+  <h2>Uma tela de exemplo, no celular (dados inventados)</h2>
+  <div class="celular">
+    <div class="topo"><small>Falta receber</small><div class="v num">R$ 18.450,00</div></div>
+    <div class="lista">
+      <div class="card"><div class="l"><span class="n">Fulano de Teste</span><span class="chip" style="background:var(--alerta)">vence hoje</span></div>
+        <div class="l"><span class="d">Juros do mês · 20%</span><span class="vl num">R$ 200,00</span></div>
+        <div class="bts"><button class="bt p">Marcar como pago</button><button class="bt s">Cobrar</button></div></div>
+      <div class="card"><div class="l"><span class="n">Cliente Exemplo Silva</span><span class="chip" style="background:var(--erro)">12 dias</span></div>
+        <div class="l"><span class="d">Parcela 2 de 3</span><span class="vl num">R$ 533,33</span></div></div>
+      <div class="card"><div class="l"><span class="n">Beltrana Inventada</span><span class="chip" style="background:var(--ok)">em dia</span></div>
+        <div class="l"><span class="d">Próximo: 05/01</span><span class="vl num">R$ 300,00</span></div></div>
+    </div>
+  </div>
+
+  <p class="nota">Esta página mostra o padrão; não é o desenho de nenhuma tela real. Cada tela terá rascunho próprio, aprovado antes de ser construída.</p>
+</main>
+</body>
+</html>
