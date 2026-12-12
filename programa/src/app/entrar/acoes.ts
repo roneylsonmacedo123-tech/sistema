@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { destinoSeguro, mensagemDeErroDoLogin } from "@/lib/login";
+import { marcarUsoAgora } from "@/lib/supabase/cookie-de-uso";
 import { criarClienteDoServidor } from "@/lib/supabase/servidor";
 
 export type EstadoDoFormulario = { erro: string | null; email: string };
@@ -23,5 +24,6 @@ export async function entrar(
     return { erro: mensagemDeErroDoLogin(error), email };
   }
 
+  await marcarUsoAgora();
   redirect(destinoSeguro(dados.get("voltar")));
 }

@@ -49,11 +49,18 @@ async function MensagemEFormulario({
 }: {
   parametros: PageProps<"/entrar">["searchParams"];
 }) {
-  const { saiu, voltar } = await parametros;
+  const { saiu, expirou, voltar } = await parametros;
 
   return (
     <>
-      {saiu === "1" ? (
+      {expirou === "1" ? (
+        <p
+          role="status"
+          className="rounded-xl border border-[#D6C4F7] bg-principal-claro px-3.5 py-2.5 text-sm text-principal-escuro"
+        >
+          Sua sessão expirou. Entre de novo.
+        </p>
+      ) : saiu === "1" ? (
         <p role="status" className="rounded-xl border border-ok bg-[#ECFDF3] px-3.5 py-2.5 text-sm text-ok">
           Você saiu.
         </p>
