@@ -13,6 +13,8 @@
       "Read(**/.env.development.local)",
       "Read(**/.env.production)",
       "Read(**/.env.production.local)",
+      "Read(**/.env.test)",
+      "Read(**/.env.test.local)",
       "Read(**/.env.producao)",
       "Edit(**/.env)",
       "Edit(**/.env.local)",
@@ -20,6 +22,8 @@
       "Edit(**/.env.development.local)",
       "Edit(**/.env.production)",
       "Edit(**/.env.production.local)",
+      "Edit(**/.env.test)",
+      "Edit(**/.env.test.local)",
       "Edit(**/.env.producao)",
       "Cd"
     ],

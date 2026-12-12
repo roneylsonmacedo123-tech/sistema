@@ -74,6 +74,9 @@ Levantamento da fundação (2026-12-11). Detalhe em `mockups/requisitos/01-mapa-
   testes; os valores reais só no painel da Vercel), nunca no código, nunca no chat,
   nunca no histórico. O agente não lê nem escreve esses arquivos: variável nova entra
   só com o **nome** no `programa/.env.example`, e o dono preenche o valor.
+  **Arquivo de ambiente novo entra no `.gitignore` E no `.claude/settings.json`
+  (ler e escrever), no mesmo commit** — as duas listas precisam bater, senão o
+  arquivo fica fora do GitHub mas o agente ainda consegue ler a chave.
 - **Dado real de cliente não entra no repositório de jeito nenhum** — nem em teste,
   nem em mockup, nem em print. Massa de teste é inventada.
 - **Desenvolvimento e produção não compartilham** banco, configuração nem chave.
@@ -99,6 +102,8 @@ Levantamento da fundação (2026-12-11). Detalhe em `mockups/requisitos/01-mapa-
   esta regra. Linguagem do dia a dia — quem lê pode não programar.
 
 ## O que já nos mordeu
+- O site mora em `programa/`, não na raiz: todo comando `npm` roda lá dentro, e na
+  Vercel o **Root Directory** precisa ser `programa` (passo a passo no README).
 - O `create-next-app` gera `.gitignore` e `README.md` próprios dentro de `programa/`;
   os da raiz mandam, e os de dentro foram removidos para não haver duas verdades
   (o de dentro ignorava `.env*`, o que escondia também o `.env.example`).

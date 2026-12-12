@@ -34,6 +34,16 @@ cd programa
 npm test
 ```
 
+## Publicar na Vercel (primeira vez)
+1. Na Vercel, **Add New → Project** e importe o repositório do GitHub.
+2. Em **Root Directory**, escolha `programa` — o site não está na raiz, e sem
+   isso a publicação falha.
+3. Em **Environment Variables**, preencha os três nomes de `programa/.env.example`
+   com os dados do projeto **real** do Supabase (`numeradocsmax-prod`), marcados
+   só para **Production**, e com `NEXT_PUBLIC_AMBIENTE=producao`.
+4. Para **Preview** (versões de teste que a Vercel gera), use os dados do projeto
+   **de testes** (`numeradocsmax-dev`) e `NEXT_PUBLIC_AMBIENTE=desenvolvimento`.
+
 ## Onde ficam os dados
 - **Testes:** projeto `numeradocsmax-dev` no Supabase, só com dados inventados.
 - **Real:** projeto `numeradocsmax-prod` no Supabase. As chaves dele ficam **só

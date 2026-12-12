@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão 01 · Antes e Depois</title>
+<style>
+  :root { --fundo:#f6f7f9; --cartao:#fff; --texto:#1d2330; --suave:#5b6475; --borda:#dde1e8;
+          --antes:#fbeaea; --antes-b:#c95454; --depois:#e7f5ee; --depois-b:#1f7a4d; --cod:#f0f2f6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fundo:#14171d; --cartao:#1d212a; --texto:#e8ebf1; --suave:#a3abba; --borda:#313745;
+            --antes:#3b1f1f; --antes-b:#f08f8f; --depois:#173327; --depois-b:#6fd3a0; --cod:#262b35; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:980px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; } h2 { font-size:1.15rem; margin:32px 0 8px; }
+  .sub { color:var(--suave); margin:0 0 16px; }
+  .resumo { background:var(--cartao); border:1px solid var(--borda); border-radius:10px; padding:12px 14px; }
+  .explica { margin:0 0 10px; }
+  .lado { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:720px) { .lado { grid-template-columns:1fr; } }
+  .caixa { border-radius:10px; padding:10px 12px; border-left:5px solid; overflow-x:auto; }
+  .antes { background:var(--antes); border-color:var(--antes-b); } .depois { background:var(--depois); border-color:var(--depois-b); }
+  .caixa b { display:block; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+  pre { margin:0; font:13px/1.45 ui-monospace,Consolas,monospace; white-space:pre-wrap; }
+  ul { margin:6px 0 0; padding-left:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Revisão 01 — antes e depois</h1>
+  <p class="sub">11/12/2026 · lente <b>manutenção</b> sobre a fundação do projeto</p>
+  <div class="resumo">2 achados apareceram · <b>2 aprovados e consertados</b> · 0 deixados de fora.
+    Antes desta, a lente <b>segredo e dado real</b> rodou sobre a fundação e não achou nada.
+    Nada mudou no que aparece na tela do site.</div>
+
+  <h2>1 · A cerca agora protege os mesmos arquivos que o GitHub ignora</h2>
+  <p class="explica">O <code>.gitignore</code> deixava 9 arquivos de senha fora do GitHub, mas a cerca do agente só barrava 7. Os dois de teste (<code>.env.test</code> e <code>.env.test.local</code>) ficavam legíveis pelo agente — justamente os que vão aparecer quando houver testes conversando com o banco. Agora as duas listas têm os mesmos 9, e o <code>CLAUDE.md</code> manda mexer nas duas juntas.</p>
+  <div class="lado">
+    <div class="caixa antes"><b>Antes · .claude/settings.json</b><pre>"Read(**/.env.production.local)",
+"Read(**/.env.producao)",
+...
+"Edit(**/.env.production.local)",
+"Edit(**/.env.producao)",</pre></div>
+    <div class="caixa depois"><b>Depois · .claude/settings.json</b><pre>"Read(**/.env.production.local)",
+"Read(**/.env.test)",
+"Read(**/.env.test.local)",
+"Read(**/.env.producao)",
+...
+"Edit(**/.env.test)",
+"Edit(**/.env.test.local)",
+"Edit(**/.env.producao)",</pre></div>
+  </div>
+
+  <h2>2 · A primeira publicação na Vercel ganhou passo a passo</h2>
+  <p class="explica">O site mora na pasta <code>programa/</code>, e isso não estava escrito em lugar nenhum. Na primeira publicação a Vercel procuraria o site na raiz e falharia. Agora o <code>README.md</code> tem a seção "Publicar na Vercel" (Root Directory = <code>programa</code>, e quais variáveis vão em Production e em Preview), e o <code>CLAUDE.md</code> registra o tropeço em "O que já nos mordeu".</p>
+  <div class="lado">
+    <div class="caixa antes"><b>Antes · README.md</b><pre>(nenhuma instrução de publicação)</pre></div>
+    <div class="caixa depois"><b>Depois · README.md</b><pre>## Publicar na Vercel (primeira vez)
+1. Add New → Project, importe o repositório.
+2. Root Directory: programa
+3. Variáveis do projeto REAL, só em Production.
+4. Variáveis do projeto de TESTES em Preview.</pre></div>
+  </div>
+
+  <h2>O que mudou no projeto</h2>
+  <ul><li>Nenhum arquivo criado, apagado ou movido além desta página. Editados: <code>.claude/settings.json</code>, <code>CLAUDE.md</code>, <code>README.md</code>.</li></ul>
+
+  <h2>Achado e não consertado</h2>
+  <ul><li>Nada.</li></ul>
+</main>
+</body>
+</html>
