@@ -42,6 +42,7 @@ Todos rodam **dentro de `programa/`**.
 - `mockups/` — rascunhos de tela e páginas para quem não lê código; `00-indice.html` é a capa.
 - `mockups/requisitos/01-mapa-do-entendimento.html` — o que ficou combinado na fundação.
 - `dados-exemplo/` — só massa inventada, com procedência no README.
+- `abrir/abrir-dev.bat` — dois cliques abrem o programa em modo de testes (porta 3000).
 - `.claude/skills/` — o pacote de skills; `.claude/settings.json` — a cerca do agente.
 
 ## O combinado com quem usa
@@ -80,7 +81,7 @@ Levantamento da fundação (2026-12-11). Detalhe em `mockups/requisitos/01-mapa-
 - **Dado real de cliente não entra no repositório de jeito nenhum** — nem em teste,
   nem em mockup, nem em print. Massa de teste é inventada.
 - **Desenvolvimento e produção não compartilham** banco, configuração nem chave.
-  Dois projetos no Supabase: `numeradocsmax-dev` (testes) e `numeradocsmax-prod`
+  Dois projetos no Supabase: `roneylsonmacedo123-tech's Project` (testes, região West US — nome e região mantidos por escolha do dono) e `numeradocsmax-prod`
   (real). Nenhuma migração ou comando que apaga aponta para produção sem decisão
   dita na hora. O ambiente aparece na tela (faixa "AMBIENTE DE TESTES").
 - **Dinheiro sempre em centavos inteiros**, e as contas de juros num lugar só

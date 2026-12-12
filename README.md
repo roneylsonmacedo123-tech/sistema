@@ -12,7 +12,12 @@ com e-mail e senha.
 - **Git**.
 - Contas gratuitas em **GitHub**, **Vercel** e **Supabase** (só para publicar e para o banco).
 
-## Como rodar (ambiente de testes)
+## Jeito mais fácil de abrir (ambiente de testes)
+Dois cliques em `abrir\abrir-dev.bat`. Ele confere o que precisa, sobe o
+programa e abre o navegador em http://localhost:3000. Para parar, feche a
+janela preta.
+
+## Como rodar à mão (ambiente de testes)
 1. Entrar na pasta do site e instalar as dependências:
    ```
    cd programa
@@ -20,7 +25,7 @@ com e-mail e senha.
    ```
 2. Copiar `programa/.env.example` para `programa/.env.development.local` e
    preencher com os dados do projeto **de testes** do Supabase
-   (`numeradocsmax-dev`). Nunca com os do projeto real.
+   (`roneylsonmacedo123-tech's Project`). Nunca com os do projeto real.
 3. Rodar:
    ```
    npm run dev
@@ -42,10 +47,10 @@ npm test
    com os dados do projeto **real** do Supabase (`numeradocsmax-prod`), marcados
    só para **Production**, e com `NEXT_PUBLIC_AMBIENTE=producao`.
 4. Para **Preview** (versões de teste que a Vercel gera), use os dados do projeto
-   **de testes** (`numeradocsmax-dev`) e `NEXT_PUBLIC_AMBIENTE=desenvolvimento`.
+   **de testes** (`roneylsonmacedo123-tech's Project`) e `NEXT_PUBLIC_AMBIENTE=desenvolvimento`.
 
 ## Onde ficam os dados
-- **Testes:** projeto `numeradocsmax-dev` no Supabase, só com dados inventados.
+- **Testes:** projeto `roneylsonmacedo123-tech's Project` no Supabase, só com dados inventados.
 - **Real:** projeto `numeradocsmax-prod` no Supabase. As chaves dele ficam **só
   no painel da Vercel** (variáveis de ambiente de produção), nunca neste repositório.
 - Nenhum dado de cliente fica gravado nesta pasta.
