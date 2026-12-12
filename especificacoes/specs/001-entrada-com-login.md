@@ -17,7 +17,13 @@ site tendo link público.
 - Botão "Sair" visível em toda página logada.
 - Página inicial logada provisória ("Você entrou"), até o painel geral (item 6) existir.
 - Supabase de **testes** configurado: cadastro desligado, conta do dono criada pelo
-  painel, e-mails de recuperação em português.
+  painel.
+- **Mudança decidida pelo dono em 12/12/2026:** o Supabase passou a exigir serviço de
+  e-mail próprio (SMTP) para editar o texto do e-mail. Até a publicação, o e-mail de
+  recuperação é o **padrão do Supabase, em inglês**, e o link só funciona **no mesmo
+  navegador** que pediu. **Pendência da publicação:** ligar SMTP próprio (ex.: Resend),
+  com o e-mail em português e link que funciona em qualquer aparelho (o programa já
+  aceita esse formato — `programa/src/app/auth/confirmar/route.ts`).
 
 ## Fora de escopo
 - Cadastro de novas contas pelo site (nunca, por decisão do dono).
@@ -91,7 +97,7 @@ O site guarda no aparelho só o "crachá" da sessão (cookie) e o horário do ú
 - CA-4: tocar em "Sair" → volta à entrada; voltar no navegador não mostra a página logada.
 - CA-5: último uso há mais de 24 h → pede login de novo com "Sua sessão expirou." (conferido por teste automático da regra, sem esperar um dia).
 - CA-6: entrada há mais de 7 dias, mesmo com uso diário → pede login de novo (idem).
-- CA-7: "Esqueci minha senha" com o e-mail do dono → chega o e-mail em português; o link leva a "Criar senha nova"; a senha nova funciona e a antiga não.
+- CA-7: "Esqueci minha senha" com o e-mail do dono → chega o e-mail (padrão do Supabase, em inglês, até a publicação); o link, aberto no mesmo navegador, leva a "Criar senha nova"; a senha nova funciona e a antiga não.
 - CA-8: "Esqueci minha senha" com e-mail qualquer → mesma resposta do CA-7, e nenhum e-mail chega.
 - CA-9: no painel do Supabase de testes, "Allow new users to sign up" está desligado.
 - CA-10: tudo funciona no celular (tela de 360 px de largura sem rolar para o lado).

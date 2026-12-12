@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Suspense } from "react";
 import { destinoSeguro } from "@/lib/login";
 import { FormularioEntrar } from "./FormularioEntrar";
@@ -31,8 +32,9 @@ export default function Entrar(props: PageProps<"/entrar">) {
           <MensagemEFormulario parametros={props.searchParams} />
         </Suspense>
 
-        {/* Vira link de verdade na etapa 4 (esqueci minha senha). */}
-        <p className="text-center font-semibold text-principal">Esqueci minha senha</p>
+        <Link href="/esqueci-senha" className="text-center font-semibold text-principal">
+          Esqueci minha senha
+        </Link>
       </div>
     </main>
   );
