@@ -61,6 +61,8 @@ Levantamento da fundação (2026-12-11). Detalhe em `mockups/requisitos/01-mapa-
 - **Sem multa.** Atraso só fica marcado, com os dias contados.
 - **Cobrança:** botão "Cobrar" abre o WhatsApp com a mensagem pronta; **quem envia é
   sempre o dono**. O programa nunca manda mensagem sozinho.
+- **Aba "A receber hoje"** (pedida na confirmação do backlog): tudo o que vence no
+  dia, com nome, valor, botão "Cobrar" e botão "Marcar como pago".
 - Premissas (inferidas, não derrubadas): telas boas no celular; cliente tem só nome,
   telefone e observação; vencimento do pagamento único no mesmo dia do mês do
   empréstimo; extrato em PDF gerado na hora, nunca guardado no projeto.

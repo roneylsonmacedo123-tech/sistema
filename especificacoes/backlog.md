@@ -15,15 +15,16 @@ depois que o dono viu funcionando na tela.
 | 4 | Pagamentos | Registrar o que entrou: quitação, só os juros (renova o mês) ou parcial, escolhendo na hora entre recalcular ou manter os juros | prevista |
 | 5 | Ficha do cliente | Ver, por cliente, cada empréstimo: o que foi emprestado, o que já entrou, o que falta, os juros acumulados e o histórico de pagamentos | prevista |
 | 6 | Painel geral | Ao abrir: quanto está emprestado, quanto falta receber, quanto está atrasado e quem está atrasado (há quantos dias) | prevista |
-| 7 | Extrato do cliente | Gerar o extrato de um cliente para imprimir ou salvar em PDF, para mostrar a ele quanto deve | prevista |
-| 8 | Botão "Cobrar" | Abrir o WhatsApp com a mensagem de cobrança pronta (nome, valor, vencimento, atraso); quem envia é sempre o dono | prevista |
+| 7 | Botão "Cobrar" | Abrir o WhatsApp com a mensagem de cobrança pronta (nome, valor, vencimento, atraso); quem envia é sempre o dono | prevista |
+| 8 | A receber hoje | Uma aba com tudo o que vence no dia: nome do cliente, valor a receber, botão "Cobrar" e botão "Marcar como pago" | prevista |
+| 9 | Extrato do cliente | Gerar o extrato de um cliente para imprimir ou salvar em PDF, para mostrar a ele quanto deve | prevista |
 
 ## Para uma versão seguinte (fora da primeira)
 
 | # | Funcionalidade | Por que ficou para depois |
 | --- | --- | --- |
-| 9 | Envio automático de mensagens | Exige WhatsApp comercial pago e aprovação da Meta, e um erro na conta vira cobrança errada enviada sem o dono ver |
-| 10 | Baixar cópia dos dados | O Supabase já guarda cópias automáticas; o botão é conforto, não urgência |
+| 10 | Envio automático de mensagens | Exige WhatsApp comercial pago e aprovação da Meta, e um erro na conta vira cobrança errada enviada sem o dono ver |
+| 11 | Baixar cópia dos dados | O Supabase já guarda cópias automáticas; o botão é conforto, não urgência |
 
 ## O que esta lista não mostra
 
