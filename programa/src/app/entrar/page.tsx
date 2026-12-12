@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Suspense } from "react";
+import { destinoSeguro } from "@/lib/login";
+import { FormularioEntrar } from "./FormularioEntrar";
 
 export const metadata: Metadata = { title: "Entrar · GestãoCred" };
 
-// Tela de entrada — desenho aprovado em mockups/login/01-telas-do-login.html (tela 1).
-// Etapa 1: só a aparência. O botão ainda não confere a senha (isso é a etapa 2).
-export default function Entrar() {
+// Tela de entrada — desenho aprovado em mockups/login/01-telas-do-login.html
+// (telas 1, 2, 3 e 10).
+export default function Entrar(props: PageProps<"/entrar">) {
   return (
     <main className="flex flex-1 items-center justify-center px-5 py-8">
       <div className="flex w-full max-w-sm flex-col gap-3.5">
@@ -20,50 +23,44 @@ export default function Entrar() {
         <h1 className="text-center text-2xl font-extrabold tracking-tight text-principal-escuro">
           Gestão<span className="text-principal">Cred</span>
         </h1>
-        <p className="-mt-2 mb-1.5 text-center text-texto-suave">
-          Entre para ver seus empréstimos.
-        </p>
 
-        <form className="flex flex-col gap-3.5">
-          <div>
-            <label htmlFor="email" className="mb-1.5 block text-[13px] font-semibold">
-              E-mail
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              placeholder="voce@exemplo.com"
-              required
-              className="min-h-12 w-full rounded-xl border border-borda bg-cartao px-3.5 outline-none focus:border-2 focus:border-principal"
-            />
-          </div>
-          <div>
-            <label htmlFor="senha" className="mb-1.5 block text-[13px] font-semibold">
-              Senha
-            </label>
-            <input
-              id="senha"
-              name="senha"
-              type="password"
-              autoComplete="current-password"
-              required
-              className="min-h-12 w-full rounded-xl border border-borda bg-cartao px-3.5 outline-none focus:border-2 focus:border-principal"
-            />
-          </div>
-          {/* type="button" de propósito nesta etapa: sem ação de login ainda,
-              um "submit" mandaria a senha digitada para o endereço da página. */}
-          <button
-            type="button"
-            className="min-h-12 w-full rounded-full bg-principal text-base font-semibold text-white active:bg-principal-escuro"
-          >
-            Entrar
-          </button>
-        </form>
+        {/* O Next.js 16 exige que o trecho que lê o endereço da página (o
+            "?saiu=1" e o "?voltar=...") fique separado: o resto da tela abre
+            na hora, e este pedaço chega um instante depois. */}
+        <Suspense fallback={<FraseDeBoasVindas />}>
+          <MensagemEFormulario parametros={props.searchParams} />
+        </Suspense>
 
+        {/* Vira link de verdade na etapa 4 (esqueci minha senha). */}
         <p className="text-center font-semibold text-principal">Esqueci minha senha</p>
       </div>
     </main>
+  );
+}
+
+function FraseDeBoasVindas() {
+  return (
+    <p className="-mt-2 mb-1.5 text-center text-texto-suave">Entre para ver seus empréstimos.</p>
+  );
+}
+
+async function MensagemEFormulario({
+  parametros,
+}: {
+  parametros: PageProps<"/entrar">["searchParams"];
+}) {
+  const { saiu, voltar } = await parametros;
+
+  return (
+    <>
+      {saiu === "1" ? (
+        <p role="status" className="rounded-xl border border-ok bg-[#ECFDF3] px-3.5 py-2.5 text-sm text-ok">
+          Você saiu.
+        </p>
+      ) : (
+        <FraseDeBoasVindas />
+      )}
+      <FormularioEntrar voltar={destinoSeguro(voltar)} />
+    </>
   );
 }

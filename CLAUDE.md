@@ -103,6 +103,10 @@ Levantamento da fundação (2026-12-11). Detalhe em `mockups/requisitos/01-mapa-
   esta regra. Linguagem do dia a dia — quem lê pode não programar.
 
 ## O que já nos mordeu
+- Next.js 16 com `cacheComponents`: página que lê `searchParams`/`cookies()` fora de
+  `<Suspense>` derruba o `npm run build` ("runtime data during prerendering"). Ler
+  num componente filho dentro de `<Suspense>` (ver `programa/src/app/entrar/page.tsx`).
+- No Next.js 16 o antigo `middleware.ts` se chama `proxy.ts` (`programa/src/proxy.ts`).
 - O site mora em `programa/`, não na raiz: todo comando `npm` roda lá dentro, e na
   Vercel o **Root Directory** precisa ser `programa` (passo a passo no README).
 - O `create-next-app` gera `.gitignore` e `README.md` próprios dentro de `programa/`;
