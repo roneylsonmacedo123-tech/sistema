@@ -91,6 +91,22 @@ Levantamento da fundação (2026-12-11). Detalhe em `mockups/requisitos/01-mapa-
 - **Nenhum commit sem "sim" expresso**, um por etapa lógica, em branch (o commit
   fundador foi a única exceção). Nada de `--no-verify`.
 
+## Modo de trabalho (pedido do dono em 12/12/2026)
+O dono quer **objetividade e autonomia**: menos perguntas, o agente decide o que é
+técnico ou de processo e **relata** depois. Vale para toda sessão.
+- **O agente decide sozinho:** escolhas técnicas, divisão em etapas, qual revisão
+  fazer e as correções que ela pedir, organização de arquivos, pequenos ajustes de
+  texto em português.
+- **Gravar e enviar continua com "sim" expresso, mas AGRUPADO:** um único pedido no
+  fim de cada bloco de trabalho, listando os commits, a junção à `main` e o envio ao
+  GitHub fechado — em vez de uma pergunta por commit.
+- **O agente ainda pergunta (uma pergunta, lista numerada, opção 1 recomendada):**
+  regra de dinheiro/juros/prazos; mudança relevante no que o dono vê ou faz; aprovação
+  visual de tela nova; custo; publicar o site / mexer no banco real; qualquer coisa
+  com senha, chave ou dado real de cliente.
+- Conferir na tela continua sendo do dono, com roteiro curto (o essencial + um
+  caminho torto).
+
 ## Convenções
 - Idioma: código, nomes, comentários, mensagens de commit e telas em **português do Brasil**.
 - Commit: prefixo convencional + descrição em português (`feat:`, `fix:`,
