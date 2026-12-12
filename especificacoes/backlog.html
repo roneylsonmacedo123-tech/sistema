@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do Backlog</title>
+<style>
+  :root { --fundo:#f6f7f9; --cartao:#fff; --texto:#1d2330; --suave:#5b6475; --borda:#dde1e8; --prev:#3b5bdb; --fora:#8a8f99; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fundo:#14171d; --cartao:#1d212a; --texto:#e8ebf1; --suave:#a3abba; --borda:#313745; --prev:#8ea6ff; --fora:#7b818c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; } .sub { color:var(--suave); margin:0 0 20px; }
+  .colunas { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; }
+  @media (max-width: 860px) { .colunas { grid-template-columns:1fr; } }
+  .col h2 { font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; color:var(--suave); margin:0 0 8px; }
+  .col h2 span { font-weight:400; }
+  .c { background:var(--cartao); border:1px solid var(--borda); border-left:5px solid var(--prev); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+  .c b { display:block; } .c small { color:var(--suave); }
+  .vazio { color:var(--suave); border:1px dashed var(--borda); border-radius:10px; padding:10px 12px; font-size:.9rem; }
+  .fora .c { border-left-color:var(--fora); opacity:.85; }
+  h2.secao { font-size:1.1rem; margin:32px 0 10px; }
+  footer { margin-top:32px; color:var(--suave); font-size:.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Painel do backlog</h1>
+  <p class="sub">Controle de empréstimos · espelho de <code>especificacoes/backlog.md</code> · atualizado em 11/12/2026</p>
+
+  <div class="colunas">
+    <section class="col"><h2>Prevista <span>· 8</span></h2>
+      <div class="c"><b>1 · Entrada com login</b><small>Só o dono entra, com e-mail e senha; ninguém cria conta pelo site.</small></div>
+      <div class="c"><b>2 · Clientes</b><small>Cadastrar, editar e procurar (nome, telefone, observação).</small></div>
+      <div class="c"><b>3 · Empréstimos</b><small>Pagamento único (juros mensais, renovável) ou parcelado (total fechado).</small></div>
+      <div class="c"><b>4 · Pagamentos</b><small>Quitação, só juros (renova) ou parcial — recalcular ou manter os juros.</small></div>
+      <div class="c"><b>5 · Ficha do cliente</b><small>Emprestado, pago, falta, juros acumulados e histórico.</small></div>
+      <div class="c"><b>6 · Painel geral</b><small>Total emprestado, a receber, atrasado e quem está atrasado.</small></div>
+      <div class="c"><b>7 · Extrato do cliente</b><small>Imprimir ou salvar em PDF para mostrar ao cliente.</small></div>
+      <div class="c"><b>8 · Botão "Cobrar"</b><small>Abre o WhatsApp com a mensagem pronta; quem envia é o dono.</small></div>
+    </section>
+    <section class="col"><h2>Em spec <span>· 0</span></h2><p class="vazio">Nenhuma ainda.</p></section>
+    <section class="col"><h2>Em construção <span>· 0</span></h2><p class="vazio">Nenhuma ainda.</p></section>
+    <section class="col"><h2>Construída <span>· 0</span></h2><p class="vazio">Nenhuma ainda. Só entra aqui depois de você ver funcionando na tela.</p></section>
+  </div>
+
+  <h2 class="secao">Para uma versão seguinte</h2>
+  <div class="fora">
+    <div class="c"><b>9 · Envio automático de mensagens</b><small>Exige WhatsApp comercial pago e aprovação da Meta.</small></div>
+    <div class="c"><b>10 · Baixar cópia dos dados</b><small>O Supabase já guarda cópias automáticas.</small></div>
+  </div>
+
+  <footer>Esta lista mostra só a parte visível do trabalho: correção, arrumação, proteção do dado e publicação não aparecem aqui e costumam somar a maior parte do esforço. Página gerada pela skill-07-designer-de-telas; não editar à mão — ela se refaz a partir do backlog.md.</footer>
+</main>
+</body>
+</html>

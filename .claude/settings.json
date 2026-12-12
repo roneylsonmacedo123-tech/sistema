@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(//**/.ssh/**)",
+      "Read(//**/.aws/**)",
+      "Read(//**/.gnupg/**)",
+      "Read(//**/.claude/.credentials.json)",
+      "Read(~/**)",
+      "Edit(~/**)",
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.development)",
+      "Read(**/.env.development.local)",
+      "Read(**/.env.production)",
+      "Read(**/.env.production.local)",
+      "Read(**/.env.producao)",
+      "Edit(**/.env)",
+      "Edit(**/.env.local)",
+      "Edit(**/.env.development)",
+      "Edit(**/.env.development.local)",
+      "Edit(**/.env.production)",
+      "Edit(**/.env.production.local)",
+      "Edit(**/.env.producao)",
+      "Cd"
+    ],
+    "additionalDirectories": []
+  }
+}

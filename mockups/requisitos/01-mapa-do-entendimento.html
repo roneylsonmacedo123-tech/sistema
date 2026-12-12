@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa do Entendimento</title>
+<style>
+  :root {
+    --fundo: #f6f7f9; --cartao: #ffffff; --texto: #1d2330; --suave: #5b6475; --borda: #dde1e8;
+    --resp: #1f7a4d; --resp-fundo: #e7f5ee;
+    --infer: #9a6400; --infer-fundo: #fff4dc;
+    --aberto: #5b6475; --aberto-fundo: #eef0f4;
+    --mudou: #8a2c2c; --mudou-fundo: #fbeaea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #14171d; --cartao: #1d212a; --texto: #e8ebf1; --suave: #a3abba; --borda: #313745;
+      --resp: #6fd3a0; --resp-fundo: #173327;
+      --infer: #f3c063; --infer-fundo: #3a2e14;
+      --aberto: #a3abba; --aberto-fundo: #262b35;
+      --mudou: #f08f8f; --mudou-fundo: #3b1f1f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto);
+         font: 16px/1.5 system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 12px; }
+  .sub { color: var(--suave); margin: 0 0 20px; }
+  .contagem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .num { border-radius: 10px; padding: 14px; border: 1px solid var(--borda); background: var(--cartao); }
+  .num b { display: block; font-size: 2rem; line-height: 1.1; }
+  .num.r b { color: var(--resp); } .num.i b { color: var(--infer); } .num.a b { color: var(--aberto); }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .c { background: var(--cartao); border: 1px solid var(--borda); border-left-width: 6px;
+       border-radius: 10px; padding: 12px 14px; }
+  .c.r { border-left-color: var(--resp); } .c.i { border-left-color: var(--infer); }
+  .c.m { border-left-color: var(--mudou); }
+  .c h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); margin: 0 0 4px; }
+  .c p { margin: 0; }
+  .marca { display: inline-block; font-size: .75rem; font-weight: 700; border-radius: 99px; padding: 1px 8px; margin-bottom: 6px; }
+  .r .marca { background: var(--resp-fundo); color: var(--resp); }
+  .i .marca { background: var(--infer-fundo); color: var(--infer); }
+  .m .marca { background: var(--mudou-fundo); color: var(--mudou); }
+  .vazio { color: var(--suave); background: var(--aberto-fundo); border-radius: 10px; padding: 12px 14px; }
+  footer { margin-top: 40px; color: var(--suave); font-size: .85rem; }
+  @media (max-width: 520px) { .num b { font-size: 1.5rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mapa do entendimento</h1>
+  <p class="sub">Controle de empréstimos · levantamento da fundação · 11/12/2026.
+    Cada cartão diz se a informação foi <b>dita por você</b> ou <b>suposta por mim</b>.</p>
+
+  <div class="contagem">
+    <div class="num i"><b>8</b>premissas (inferidas por mim)</div>
+    <div class="num r"><b>11</b>respondidas por você</div>
+    <div class="num a"><b>0</b>em aberto</div>
+  </div>
+
+  <h2>🟡 Premissas — eu supus, você não derrubou. Confira estas primeiro.</h2>
+  <div class="grade">
+    <div class="c i"><span class="marca">premissa</span><h3>Problema</h3>
+      <p>Hoje é difícil saber quem deve quanto, quanto os juros já somaram e quem está atrasado.</p></div>
+    <div class="c i"><span class="marca">premissa</span><h3>Celular</h3>
+      <p>As telas precisam funcionar bem também no celular.</p></div>
+    <div class="c i"><span class="marca">premissa</span><h3>Atraso</h3>
+      <p>Não existe multa. Atraso só fica marcado, com os dias contados.</p></div>
+    <div class="c i"><span class="marca">premissa</span><h3>Dados do cliente</h3>
+      <p>Só nome, telefone (o mesmo do WhatsApp) e uma observação. Sem CPF, endereço ou garantia.</p></div>
+    <div class="c i"><span class="marca">premissa</span><h3>Vencimento</h3>
+      <p>No pagamento único, vence todo mês no mesmo dia do empréstimo.</p></div>
+    <div class="c i"><span class="marca">premissa</span><h3>Extrato</h3>
+      <p>O PDF é gerado na hora e não fica guardado no projeto.</p></div>
+    <div class="c i"><span class="marca">premissa</span><h3>Custo</h3>
+      <p>Vercel e Supabase no plano gratuito enquanto couberem; dois bancos: testes e real.</p></div>
+    <div class="c i"><span class="marca">premissa</span><h3>Fora da 1ª versão</h3>
+      <p>Envio automático de mensagens e botão de baixar cópia dos dados ficam para depois.</p></div>
+  </div>
+
+  <h2>✅ Respondido por você</h2>
+  <div class="grade">
+    <div class="c r"><span class="marca">respondido</span><h3>Objetivo</h3>
+      <p>Registrar a quem empresto, quanto cada um deve e quanto já pagou.</p></div>
+    <div class="c r"><span class="marca">respondido</span><h3>Quem usa</h3>
+      <p>Só você.</p></div>
+    <div class="c r"><span class="marca">respondido</span><h3>Onde roda</h3>
+      <p>Site na Vercel com link público; dados no Supabase.</p></div>
+    <div class="c r"><span class="marca">respondido</span><h3>Acesso</h3>
+      <p>E-mail e senha, uma conta só (a sua); ninguém se cadastra pelo site.</p></div>
+    <div class="c r"><span class="marca">respondido</span><h3>Taxa</h3>
+      <p>Mensal, escolhida em cada empréstimo (10%, 20%, 30% ou outra).</p></div>
+    <div class="c r"><span class="marca">respondido</span><h3>Pagamento único</h3>
+      <p>R$ 1.000 a 20% → R$ 1.200 no mês. Sem o total, paga R$ 200 de juros e renova por mais um mês.</p></div>
+    <div class="c r"><span class="marca">respondido</span><h3>Parcelado</h3>
+      <p>Total fechado no começo (R$ 1.000 a 20% por 3 meses = R$ 1.600), dividido em parcelas.</p></div>
+    <div class="c r"><span class="marca">respondido</span><h3>Pagamento parcial</h3>
+      <p>Pagou R$ 500: R$ 200 de juros e R$ 300 abatem. Na hora você escolhe: juros recalculados (R$ 140) ou mantidos (R$ 200).</p></div>
+    <div class="c r"><span class="marca">respondido</span><h3>Mês sem pagar</h3>
+      <p>Juros se acumulam sem juros sobre juros: R$ 1.000 + 200 + 200 = R$ 1.400.</p></div>
+    <div class="c r"><span class="marca">respondido</span><h3>Cobrança</h3>
+      <p>Botão "Cobrar" abre o WhatsApp com a mensagem pronta; quem envia é você.</p></div>
+    <div class="c r"><span class="marca">respondido</span><h3>Primeira versão</h3>
+      <p>Clientes, empréstimos, pagamentos, painel geral, ficha do cliente, extrato em PDF e botão "Cobrar".</p></div>
+  </div>
+
+  <h2>⚪ Em aberto</h2>
+  <p class="vazio">Nada que mude a estrutura. Detalhes de cada tela são perguntados quando a funcionalidade dela começar.</p>
+
+  <h2>↺ O que mudou durante a conversa</h2>
+  <div class="grade">
+    <div class="c m"><span class="marca">caiu</span><h3>Uma máquina só, com Windows</h3>
+      <p>Virou site na Vercel com Supabase, aberto também no celular.</p></div>
+    <div class="c m"><span class="marca">mudou</span><h3>"Não envia mensagem"</h3>
+      <p>Agora há o botão "Cobrar" — mas o envio continua sendo sempre seu.</p></div>
+    <div class="c m"><span class="marca">corrigido</span><h3>Juros fechados</h3>
+      <p>Vale só para o parcelado; o pagamento único tem juros mensais renováveis.</p></div>
+  </div>
+
+  <footer>Gerado pela skill-07-designer-de-telas a pedido da skill-04-organizador-de-ambiente, a partir do levantamento da skill-02. A fonte do combinado é o <code>CLAUDE.md</code>.</footer>
+</main>
+</body>
+</html>

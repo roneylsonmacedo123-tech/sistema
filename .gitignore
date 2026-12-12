@@ -1,0 +1,52 @@
+# Lista do que o histórico (git) deve IGNORAR.
+# Escrita antes do primeiro commit: o que entra no histórico não sai mais.
+
+# --- Segredos: um arquivo por ambiente, todos fora do histórico ---
+# Nomes completos, um por linha, e nunca ".env*": o curinga também pegaria o
+# .env.example, que PRECISA estar no histórico.
+.env
+.env.local
+.env.development
+.env.development.local
+.env.production
+.env.production.local
+.env.test
+.env.test.local
+.env.producao
+
+# --- Dado real de cliente: nunca entra no repositório ---
+# Exportações, extratos e cópias do banco real ficam fora do projeto.
+# Se alguma cair aqui dentro por engano, estas regras seguram.
+dados-reais/
+*.dump
+*.backup
+*.sql.gz
+extrato-*.pdf
+
+# --- Artefatos gerados (refeitos a cada build, nunca editados à mão) ---
+builds/*
+!builds/.gitkeep
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# --- Vercel e Supabase (arquivos locais de ligação com a conta) ---
+.vercel/
+programa/supabase/.temp/
+programa/supabase/.branches/
+
+# --- Arquivos de máquina e de editor ---
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+npm-debug.log*
+
+# --- Configuração pessoal do agente (a cerca, settings.json, É versionada) ---
+.claude/settings.local.json
+
+# --- Gerados pelo Next.js / chaves locais ---
+programa/next-env.d.ts
+*.pem
