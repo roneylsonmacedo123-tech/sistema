@@ -101,6 +101,13 @@ export async function proxy(request: NextRequest) {
     return redirecionar(inicio);
   }
 
+  // Página de quem está logado nunca fica guardada no navegador (CA-4): sem
+  // isso, depois de "Sair", o botão "voltar" poderia reexibir a cópia guardada
+  // da página — com os dados de clientes à vista para quem pegar o aparelho.
+  if (logado && !ehRotaPublica(caminho)) {
+    resposta.headers.set("Cache-Control", "private, no-store, max-age=0");
+  }
+
   return resposta;
 }
 

@@ -1,6 +1,6 @@
 # Spec 001 — Entrada com login
 
-**Status:** aprovada (12/12/2026)
+**Status:** implementada (12/12/2026)
 **Data:** 2026-12-12
 **Backlog:** item 1
 
